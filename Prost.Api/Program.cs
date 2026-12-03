@@ -94,6 +94,13 @@ builder.Services.AddValidatorsFromAssembly(
     assembly,
     includeInternalTypes: true);
 
+builder.Services.AddMediator(options =>
+{
+    options.Assemblies = [typeof(Program)];
+    options.ServiceLifetime = ServiceLifetime.Scoped;
+    options.GenerateTypesAsInternal = true;
+});
+
 builder.Services
     .AddHealthChecks()
     .AddSelfHealthCheck();
