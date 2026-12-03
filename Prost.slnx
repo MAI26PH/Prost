@@ -5,4 +5,7 @@
     <File Path="Directory.Packages.props" />
     <File Path="dotnet-tools.json" />
   </Folder>
+  <Folder Name="/src/">
+    <Project Path="Prost.Api/Prost.Api.csproj" Id="bd42a210-87b7-4f6f-bb0d-502e913ab15d" />
+  </Folder>
 </Solution>
