@@ -8,6 +8,7 @@ using Prost.Api.Common.Routing;
 using Prost.Api.Common.Services;
 using Prost.Api.Common.Validation;
 using Prost.Api.Data;
+using Prost.Api.Data.Caching;
 using Prost.Api.Data.Diagnostics;
 using Scalar.AspNetCore;
 using System.Text.Json;
@@ -105,7 +106,9 @@ builder.Services.AddMediator(options =>
     options.GenerateTypesAsInternal = true;
 });
 
-builder.Services.AddProstDbContext(builder.Configuration);
+FusionCacheDependencyInjectionExtensions
+    .AddFusionCache(builder.Services)
+    .AddProstDbContext(builder.Configuration);
 
 builder.Services
     .AddHealthChecks()
