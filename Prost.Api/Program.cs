@@ -89,7 +89,9 @@ builder.Services.AddEndpointsFromAssembly(assembly);
 
 builder.Services.AddEndpointConfigurationsFromAssembly(assembly);
 
-builder.Services.AddHealthChecks();
+builder.Services
+    .AddHealthChecks()
+    .AddSelfHealthCheck();
 
 builder.Services.AddProblemDetails();
 
