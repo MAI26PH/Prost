@@ -6,6 +6,7 @@ using Prost.Api.Common.Diagnostics;
 using Prost.Api.Common.Options;
 using Prost.Api.Common.Routing;
 using Prost.Api.Common.Services;
+using Prost.Api.Common.Validation;
 using Scalar.AspNetCore;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -97,6 +98,7 @@ builder.Services.AddValidatorsFromAssembly(
 builder.Services.AddMediator(options =>
 {
     options.Assemblies = [typeof(Program)];
+    options.PipelineBehaviors = [typeof(ValidationBehavior<,>)];
     options.ServiceLifetime = ServiceLifetime.Scoped;
     options.GenerateTypesAsInternal = true;
 });
