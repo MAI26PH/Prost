@@ -2,6 +2,7 @@ using Asp.Versioning;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 using Prost.Api.Common.Options;
+using Prost.Api.Common.Routing;
 using Prost.Api.Common.Services;
 using Scalar.AspNetCore;
 using System.Text.Json;
@@ -83,6 +84,10 @@ builder.Services.AddOptionsFromAssembly(assembly);
 
 builder.Services.AddServicesFromAssembly(assembly);
 
+builder.Services.AddEndpointsFromAssembly(assembly);
+
+builder.Services.AddEndpointConfigurationsFromAssembly(assembly);
+
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
@@ -114,5 +119,9 @@ if (app.Environment.IsDevelopment())
     app.MapGet("/", () => Results.Redirect("/scalar"))
        .ExcludeFromDescription();
 }
+
+app.MapEndpointConfigurations(
+    app.NewVersionedApi()
+       .MapGroup("api/v{version:apiVersion}"));
 
 app.Run();
