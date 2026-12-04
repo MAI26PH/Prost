@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace Prost.Api.Data;
 
@@ -12,7 +13,8 @@ internal static class ProstDbContextDependencyInjectionExtensions
             ?? throw new InvalidOperationException(
                 "Connection string 'Database' is not configured.");
 
-        return services.AddDbContext<ProstDbContext>(options =>
-            options.UseNpgsql(connectionString));
+        return services.AddDbContext<ProstDbContext>((sp, options) => options
+            .UseNpgsql(connectionString)
+            .AddInterceptors(sp.GetServices<IInterceptor>()));
     }
 }
