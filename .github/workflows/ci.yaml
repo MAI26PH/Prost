@@ -31,3 +31,26 @@ jobs:
 
       - name: Build
         run: dotnet build --no-restore --configuration Release
+
+      - name: Build migration bundle
+        run: >
+          dotnet ef migrations bundle
+          --project Prost.Api
+          --configuration Release
+          --self-contained
+          --target-runtime linux-x64
+          --output artifacts/efbundle
+          --force
+
+      - name: Package migration bundle
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: tar -czf artifacts/efbundle.tar.gz -C artifacts efbundle
+
+      - name: Upload migration bundle
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: efbundle
+          path: artifacts/efbundle.tar.gz
+          if-no-files-found: error
+          retention-days: 7
