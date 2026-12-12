@@ -2,6 +2,7 @@ using Asp.Versioning;
 using FluentValidation;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
+using Prost.Api.Common.Diagnostics;
 using Prost.Api.Common.Options;
 using Prost.Api.Common.Routing;
 using Prost.Api.Common.Services;
@@ -108,6 +109,8 @@ FusionCacheDependencyInjectionExtensions
     .AddFusionCache(builder.Services)
     .AddProstDbContext(builder.Configuration);
 
+builder.Services.AddHealthChecks();
+
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
@@ -139,6 +142,8 @@ if (app.Environment.IsDevelopment())
     app.MapGet("/", () => Results.Redirect("/scalar"))
        .ExcludeFromDescription();
 }
+
+app.MapHealthChecks();
 
 app.MapEndpointConfigurations(
     app.NewVersionedApi()
