@@ -24,6 +24,24 @@ jobs:
       cancel-in-progress: false
 
     steps:
+      - name: Download migration bundle
+        uses: actions/download-artifact@v7
+        with:
+          name: efbundle
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract migration bundle
+        run: tar -xzf efbundle.tar.gz
+
+      - name: Apply migrations
+        env:
+          ASPNETCORE_ENVIRONMENT: ${{ vars.ASPNETCORE_ENVIRONMENT }}
+          ConnectionStrings__Database: ${{ secrets.DATABASE_CONNECTION_STRING }}
+          Account__Email: ${{ secrets.ACCOUNT_EMAIL }}
+          Account__Password: ${{ secrets.ACCOUNT_PASSWORD }}
+        run: ./efbundle
+
       - name: Deploy API
         run: >
           curl --fail-with-body -X POST
