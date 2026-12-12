@@ -9,6 +9,7 @@ using Prost.Api.Common.Services;
 using Prost.Api.Common.Validation;
 using Prost.Api.Data;
 using Prost.Api.Data.Caching;
+using Prost.Api.Data.Diagnostics;
 using Scalar.AspNetCore;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -111,7 +112,8 @@ FusionCacheDependencyInjectionExtensions
 
 builder.Services
     .AddHealthChecks()
-    .AddSelfHealthCheck();
+    .AddSelfHealthCheck()
+    .AddProstDbHealthCheck(builder.Configuration);
 
 builder.Services.AddProblemDetails();
 
