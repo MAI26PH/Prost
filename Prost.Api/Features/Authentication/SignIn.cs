@@ -13,6 +13,7 @@ using Prost.Api.Domain.ErrorOr;
 using Prost.Api.Domain.Primitives;
 using Prost.Api.Domain.ValueObjects;
 using System.Security.Claims;
+using Entities = Prost.Api.Domain.Entities;
 
 namespace Prost.Api.Features.Authentication;
 
@@ -110,8 +111,8 @@ internal static class SignIn
                 Id<TokenFamily>.Create(),
                 account.Id);
 
-            var refreshToken = RefreshToken.Create(
-                Id<RefreshToken>.Create(),
+            var refreshToken = Entities.RefreshToken.Create(
+                Id<Entities.RefreshToken>.Create(),
                 tokenFamily.Id,
                 tokenHash,
                 expiresAt: expiresAt,
