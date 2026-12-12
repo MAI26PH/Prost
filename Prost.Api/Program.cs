@@ -6,6 +6,7 @@ using Prost.Api.Common.Options;
 using Prost.Api.Common.Routing;
 using Prost.Api.Common.Services;
 using Prost.Api.Common.Validation;
+using Prost.Api.Data;
 using Scalar.AspNetCore;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -101,6 +102,8 @@ builder.Services.AddMediator(options =>
     options.ServiceLifetime = ServiceLifetime.Scoped;
     options.GenerateTypesAsInternal = true;
 });
+
+builder.Services.AddProstDbContext(builder.Configuration);
 
 builder.Services.AddProblemDetails();
 
