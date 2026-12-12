@@ -10,6 +10,7 @@ using Prost.Api.Common.Validation;
 using Prost.Api.Data;
 using Prost.Api.Data.Caching;
 using Prost.Api.Data.Diagnostics;
+using Prost.Api.Features.Authentication;
 using Scalar.AspNetCore;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -106,6 +107,10 @@ builder.Services.AddMediator(options =>
     options.GenerateTypesAsInternal = true;
 });
 
+AuthenticationDependencyInjectionExtensions
+    .AddAuthentication(builder.Services)
+    .AddAuthorization();
+
 FusionCacheDependencyInjectionExtensions
     .AddFusionCache(builder.Services)
     .AddProstDbContext(builder.Configuration);
@@ -146,6 +151,9 @@ if (app.Environment.IsDevelopment())
     app.MapGet("/", () => Results.Redirect("/scalar"))
        .ExcludeFromDescription();
 }
+
+app.UseAuthentication()
+   .UseAuthorization();
 
 app.MapHealthChecks();
 
